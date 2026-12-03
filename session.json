@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataModelVersion": 1,
+  "id": "sess_5b8e4f97-4d91-4473-b3a4-c51a903495c1",
+  "title": "Video Game Clips Manager App Architecture",
+  "agentMode": "plan",
+  "workspacePaths": [
+    "/Users/jonahirons/Documents/GitHub/clip-manager"
+  ],
+  "rootPaths": [
+    "/Users/jonahirons/Documents/GitHub/clip-manager"
+  ],
+  "createdAt": "2026-12-03T18:48:29.267Z",
+  "lastModifiedAt": "2026-12-03T19:17:14.324Z",
+  "modelId": "claude-opus-5",
+  "modelNamedBy": {
+    "modelId": "claude-opus-5",
+    "by": "client"
+  },
+  "autopilot": true,
+  "approveForMe": true,
+  "workflowLaunch": "when-asked",
+  "effortLevel": "high",
+  "contextSnapshotModelDisplay": {
+    "modelId": "claude-opus-5",
+    "display": "Claude Opus 5"
+  },
+  "semanticReviewEnabled": true,
+  "disableAutoCompaction": false,
+  "ftaEnabled": false,
+  "workflowsEnabled": false,
+  "codeReviewEnabled": false,
+  "specPlanEnabled": false,
+  "specWorkflow": "quick",
+  "specSkipClarificationEnabled": true,
+  "memoryConfig": {
+    "mode": "disabled",
+    "reflection": false
+  },
+  "memoryConfigSource": "legacy",
+  "memoryToolProfile": "legacy",
+  "status": "idle",
+  "_meta": {
+    "kiro": {
+      "policyPreset": [
+        "edit-workspace"
+      ],
+      "shellType": "zsh",
+      "settings": {
+        "workflows": {
+          "enabled": false
+        },
+        "goal": {
+          "enabled": false
+        },
+        "codeReview": {
+          "enabled": false
+        }
+      }
+    }
+  }
+}
