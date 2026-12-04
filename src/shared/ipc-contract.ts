@@ -26,6 +26,22 @@ export interface IpcContract {
     request: { message: string };
     response: { message: string; receivedAtIso: string };
   };
+
+  /**
+   * The versions of the app and of the runtimes it is built on, as three
+   * separate fields. The renderer composes the display text, so no formatting
+   * decision is made in the main process.
+   *
+   * The request is `void`: there is nothing to ask for beyond the call
+   * itself. A `void` request makes the bridge method callable as
+   * `app.versions()` with no argument, and the main process still validates
+   * the payload — against a validator that accepts only `undefined`, so a
+   * renderer that sends anything is rejected at the boundary.
+   */
+  'app:versions': {
+    request: void;
+    response: { app: string; electron: string; node: string };
+  };
 }
 
 /** A declared channel name. Any other string is not a channel. */
@@ -58,6 +74,7 @@ export type _IpcChannelNamesAreNamespaced = AssertChannelNaming<IpcChannel>;
  */
 const CHANNEL_PRESENCE = {
   'app:echo': true,
+  'app:versions': true,
 } satisfies Record<IpcChannel, true>;
 
 export const IPC_CHANNELS: readonly IpcChannel[] = Object.keys(CHANNEL_PRESENCE) as IpcChannel[];

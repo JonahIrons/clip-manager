@@ -113,3 +113,19 @@ export const objectOf =
 
     return { ok: true, value: accepted as T };
   };
+
+/**
+ * No payload at all, for a channel whose request is `void`.
+ *
+ * Accepts only `undefined`, which is what the registrar hands a validator
+ * when the call carried no request argument. A channel that asks for nothing
+ * is still validated rather than skipped: without this, "no request" would
+ * have to mean "accept anything", and the one place every inbound payload is
+ * checked would have a hole in it.
+ */
+export const noPayload: PayloadValidator<void> = (raw) => {
+  if (raw !== undefined) {
+    return invalid(`expected no payload, received ${describe(raw)}`);
+  }
+  return { ok: true, value: undefined };
+};

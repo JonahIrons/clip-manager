@@ -1,5 +1,5 @@
 import type { IpcChannel, IpcRequest } from '../../shared/ipc-contract';
-import { boundedString, objectOf, type PayloadValidator } from './payload-validation';
+import { boundedString, noPayload, objectOf, type PayloadValidator } from './payload-validation';
 
 /**
  * The validator for every channel's request payload, keyed by channel.
@@ -26,4 +26,7 @@ export const REQUEST_VALIDATORS: RequestValidators = {
   'app:echo': objectOf({
     message: boundedString({ minLength: 1, maxLength: ECHO_MESSAGE_MAX_LENGTH }),
   }),
+  // Asking for the versions is the whole request, so anything the renderer
+  // sends alongside it is a payload the contract does not describe.
+  'app:versions': noPayload,
 };

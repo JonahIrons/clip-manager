@@ -22,6 +22,10 @@ const clipManager: ClipManagerApi = {
   organize: {},
   app: {
     echo: (request) => invoke('app:echo', request),
+    // `app:versions` declares a `void` request, so the renderer calls
+    // `app.versions()` with no argument and the `undefined` below is what
+    // crosses to the main process for its no-payload validator to accept.
+    versions: () => invoke('app:versions', undefined),
   },
 };
 
