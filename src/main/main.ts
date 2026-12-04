@@ -2,6 +2,7 @@ import path from 'node:path';
 import { app, BrowserWindow, session } from 'electron';
 import started from 'electron-squirrel-startup';
 import type { AppOrigin } from './content-policy';
+import { registerIpcHandlers } from './ipc/handlers';
 import { hardenSession, hardenWebContents } from './security';
 import { hardenedWebPreferences } from './window-options';
 
@@ -31,6 +32,10 @@ const appOrigin: AppOrigin =
 app.on('web-contents-created', (_event, contents) => {
   hardenWebContents(contents, appOrigin);
 });
+
+// Before `whenReady`, so no renderer can ever issue a call that arrives
+// before its handler exists.
+registerIpcHandlers();
 
 const createWindow = (): void => {
   const mainWindow = new BrowserWindow({

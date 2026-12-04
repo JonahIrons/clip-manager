@@ -1,3 +1,5 @@
+import type { IpcChannelMethod, IpcChannelsIn, IpcRequest, IpcResponse } from './ipc-contract';
+
 /**
  * The shape of the one object the renderer is given.
  *
@@ -6,10 +8,11 @@
  * `ipcRenderer`, no `invoke(channel, ...args)`, and no `require`, so a bug in
  * a React component can reach only the operations listed here.
  *
- * The namespaces come from the design's IPC surface. Their methods, the
- * channel registry behind them, and the typed request/response helper are
- * added in sub-task 1.3; the namespaces are declared here so the bridge, the
- * renderer's `window` typing, and the hardening tests all agree on one shape.
+ * The namespaces come from the design's IPC surface, and their methods are
+ * derived from the channel registry in `ipc-contract.ts`, so the bridge, the
+ * renderer's `window` typing, and the main-process handlers all follow one
+ * declaration. A namespace whose channels are not written yet simply has no
+ * methods.
  */
 
 /** The single property added to the renderer's `window`. */
@@ -31,17 +34,27 @@ export const CLIP_MANAGER_NAMESPACES = [
 export type ClipManagerNamespace = (typeof CLIP_MANAGER_NAMESPACES)[number];
 
 /**
- * A namespace that has no methods yet. Sub-task 1.3 replaces each alias below
- * with the real method signatures taken from the channel registry.
+ * Every method of one namespace, derived from the channel registry: one
+ * method per channel in that namespace, named after the channel's method
+ * part, taking that channel's request payload and resolving with its
+ * response payload.
+ *
+ * Derived rather than hand-written so a namespace cannot declare a method
+ * with no channel behind it, or a channel that no method reaches. A namespace
+ * with no channels yet derives to an object with no methods.
  */
-type Unpopulated = Record<never, never>;
+export type NamespaceApi<N extends ClipManagerNamespace> = {
+  readonly [C in IpcChannelsIn<N> as IpcChannelMethod<C>]: (
+    request: IpcRequest<C>,
+  ) => Promise<IpcResponse<C>>;
+};
 
-export type LibraryApi = Unpopulated;
-export type ScanApi = Unpopulated;
-export type ClipsApi = Unpopulated;
-export type MediaApi = Unpopulated;
-export type OrganizeApi = Unpopulated;
-export type AppApi = Unpopulated;
+export type LibraryApi = NamespaceApi<'library'>;
+export type ScanApi = NamespaceApi<'scan'>;
+export type ClipsApi = NamespaceApi<'clips'>;
+export type MediaApi = NamespaceApi<'media'>;
+export type OrganizeApi = NamespaceApi<'organize'>;
+export type AppApi = NamespaceApi<'app'>;
 
 export interface ClipManagerApi {
   readonly library: LibraryApi;

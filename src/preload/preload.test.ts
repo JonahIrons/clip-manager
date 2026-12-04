@@ -1,19 +1,28 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CLIP_MANAGER_NAMESPACES } from '../shared/clip-manager-api';
+import { CLIP_MANAGER_NAMESPACES, type ClipManagerApi } from '../shared/clip-manager-api';
 
 /**
  * A stand-in `contextBridge` that records what the preload hands the
  * renderer. Recorded in a plain array rather than a spy so the record cannot
  * be cleared between tests.
  */
-const { exposures } = vi.hoisted(() => ({
+const { exposures, calls } = vi.hoisted(() => ({
   exposures: [] as Array<{ key: string; api: unknown }>,
+  calls: [] as Array<{ channel: string; request: unknown }>,
 }));
 
 vi.mock('electron', () => ({
   contextBridge: {
     exposeInMainWorld: (key: string, api: unknown): void => {
       exposures.push({ key, api });
+    },
+  },
+  // Stands in for the real `ipcRenderer`, recording the channel the preload
+  // chose and replying with the result envelope a handler would.
+  ipcRenderer: {
+    invoke: (channel: string, request: unknown): Promise<unknown> => {
+      calls.push({ channel, request });
+      return Promise.resolve({ ok: true, value: { echoed: request } });
     },
   },
 }));
@@ -81,5 +90,15 @@ describe('the clipManager bridge', () => {
     ]) {
       expect(keys, `bridge must not expose "${forbidden}"`).not.toContain(forbidden);
     }
+  });
+
+  it('decides the channel in the preload rather than taking one from the renderer', async () => {
+    const { api } = await loadBridge();
+    const { app } = api as ClipManagerApi;
+
+    await app.echo({ message: 'ping' });
+
+    // The renderer passed a payload, never a channel name.
+    expect(calls).toContainEqual({ channel: 'app:echo', request: { message: 'ping' } });
   });
 });
