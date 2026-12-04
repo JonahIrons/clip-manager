@@ -39,7 +39,7 @@ Stated once here rather than repeated in all eighteen tasks:
     - Block navigation and new-window creation; load no remote content
     - _Design: Architecture → Process model; Security Considerations_
 
-  - [ ] 1.3 Build the typed request/response IPC helper
+  - [x] 1.3 Build the typed request/response IPC helper
     - Define one shared channel registry mapping channel name to request and response payload types, imported by both main and renderer
     - Implement the main-side `registerHandler` and the preload-side `invoke` over that registry, validating every inbound payload in the main process at the boundary
     - Make an unregistered channel name a compile-time error rather than a runtime failure
