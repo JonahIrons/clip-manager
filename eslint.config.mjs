@@ -15,8 +15,8 @@ export default tseslint.config(
   tseslint.configs.recommended,
 
   {
-    // Main process, preload, and build config files run on Node.
-    files: ['src/main/**/*.ts', 'src/preload/**/*.ts', '*.mts', '*.ts'],
+    // Main process, preload, tests, and build config files run on Node.
+    files: ['src/main/**/*.ts', 'src/preload/**/*.ts', 'tests/**/*.{ts,tsx}', '*.mts', '*.ts'],
     languageOptions: {
       globals: globals.node,
     },
