@@ -1,0 +1,11 @@
+node_modules/
+.vite/
+out/
+dist/
+coverage/
+package-lock.json
+.kiro/
+
+# Conversation artifacts committed to the repository root; not project source.
+messages.jsonl
+session.json

@@ -1,0 +1,11 @@
+# Normalize line endings so the same checkout formats and lints identically
+# on Windows and macOS.
+* text=auto eol=lf
+
+# Test media fixtures are binary and must never be converted.
+*.mkv binary
+*.mp4 binary
+*.png binary
+*.jxr binary
+*.ico binary
+*.icns binary
