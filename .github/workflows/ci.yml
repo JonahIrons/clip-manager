@@ -1,0 +1,90 @@
+name: CI
+
+# Requirements 16.1 and 16.2: every pull request targeting main, and every push to main, runs
+# typecheck, lint, unit tests, and property tests on windows-latest and on macos-latest.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Supersede a running check on a pull request when a new commit arrives, but never cancel a run
+# on main: those runs are the record of trunk health.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Every job below carries its runner in its name, so the GitHub checks list alone identifies
+# which check failed and which runner it failed on (Requirement 16.15). fail-fast is off for the
+# same reason: a failure on one runner must not cancel the other and hide whether it fails too.
+#
+# Each job runs an npm script rather than invoking the tool directly, so a local check and a CI
+# check cannot drift apart. These jobs need no display server: nothing here launches Electron.
+jobs:
+  typecheck:
+    name: typecheck (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-project
+      - name: Typecheck on ${{ matrix.os }}
+        run: npm run typecheck
+
+  lint:
+    name: lint (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-project
+      - name: Lint on ${{ matrix.os }}
+        run: npm run lint
+
+  unit-tests:
+    name: unit-tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-project
+      # The default reporter keeps the full failure output in the log; the github-actions
+      # reporter additionally annotates the failing test at its source line.
+      - name: Run unit tests on ${{ matrix.os }}
+        run: npm run test:unit -- --reporter=default --reporter=github-actions
+
+  property-tests:
+    name: property-tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-project
+      # Requirement 16.3: at least 100 generated iterations per property, in every run. The floor
+      # lives in vitest.setup.ts and is not restated here. PROPERTY_RUNS is deliberately left
+      # unset: it can only raise the floor, and nothing in CI may lower it.
+      #
+      # fast-check prints the shrunk counterexample in the assertion message, so the log
+      # identifies the failing case and the seed needed to reproduce it (Requirement 16.15).
+      - name: Run property tests on ${{ matrix.os }}
+        run: npm run test:property -- --reporter=default --reporter=github-actions

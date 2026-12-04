@@ -1,0 +1,28 @@
+name: Set up the project
+description: >
+  Installs the Node version pinned in .nvmrc, restores the npm cache, and installs dependencies
+  from package-lock.json. Shared by every CI job so the toolchain cannot differ between them.
+
+runs:
+  using: composite
+  steps:
+    # node-version-file rather than a literal version: .nvmrc and engines.node are the single
+    # source of truth, so CI cannot drift from a local checkout.
+    - name: Install Node from .nvmrc
+      uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+
+    - name: Report the toolchain
+      shell: bash
+      run: |
+        echo "runner:  ${RUNNER_OS} (${RUNNER_ARCH})"
+        echo "node:    $(node --version)"
+        echo "npm:     $(npm --version)"
+
+    # ci, not install: install from the lockfile exactly, and fail rather than resolve new
+    # versions if the lockfile and package.json disagree.
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
