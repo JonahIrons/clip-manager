@@ -28,12 +28,12 @@ Stated once here rather than repeated in all eighteen tasks:
 - [ ] 1. Project scaffold and typed IPC spine
   - **Demo:** the app window opens and displays the app, Electron, and Node versions fetched from the main process over the typed bridge, with CI green on both runners for the first pull request.
 
-  - [-] 1.1 Initialize the repository and toolchain
+  - [x] 1.1 Initialize the repository and toolchain
     - Fetch the empty `main` from `https://github.com/JonahIrons/clip-manager.git` and bootstrap Electron Forge + Vite + React + TypeScript in strict mode
     - Add Vitest, ESLint, Prettier, `.gitignore` (build output, `.vite`, `out`, local library paths), `.editorconfig`, `.nvmrc` plus an `engines` Node pin, `README` with setup and run instructions, and `CONTRIBUTING` covering the branch, commit, and PR conventions
     - _Requirements: 16.5, 16.6_
 
-  - [ ] 1.2 Harden the Electron shell and the preload bridge
+  - [x] 1.2 Harden the Electron shell and the preload bridge
     - Create the `BrowserWindow` with `contextIsolation: true`, `sandbox: true`, and `nodeIntegration: false`
     - Expose exactly one namespaced `clipManager` object through `contextBridge`, with no `ipcRenderer` and no generic invoke-any-channel escape hatch
     - Block navigation and new-window creation; load no remote content
@@ -45,7 +45,7 @@ Stated once here rather than repeated in all eighteen tasks:
     - Make an unregistered channel name a compile-time error rather than a runtime failure
     - _Design: Components and Interfaces → IPC surface_
 
-  - [ ] 1.4 Add the repository workflow scaffolding
+  - [x] 1.4 Add the repository workflow scaffolding
     - Pull request template with the three required sections: summary, how-to-demo, test checklist
     - `ci.yml` running typecheck, lint, unit test, and property test jobs on `windows-latest` and `macos-latest` for every pull request targeting `main` and every push to `main`, configured so each property test runs at least 100 iterations and so a failure identifies the job, the runner, and the failing case
     - Protected-`main` configuration: direct pushes rejected, pull request required, every CI job on both runners required to pass before merge

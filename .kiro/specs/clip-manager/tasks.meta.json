@@ -6,6 +6,47 @@
         "executionId": "6ee7d113-15d9-47df-b0a5-248f7b934929",
         "chatSessionId": "sess_4acda725-f9d0-45b7-ad41-697490136594",
         "timestamp": 1796341220565
+      },
+      {
+        "executionId": "d09c3a66-8e07-41be-825e-b3a68fb08e6f",
+        "chatSessionId": "sess_4acda725-f9d0-45b7-ad41-697490136594",
+        "timestamp": 1796343381665
+      },
+      {
+        "executionId": "d09c3a66-8e07-41be-825e-b3a68fb08e6f",
+        "chatSessionId": "sess_4acda725-f9d0-45b7-ad41-697490136594",
+        "timestamp": 1796343846342
+      }
+    ],
+    "1.2 Harden the Electron shell and the preload bridge": [
+      {
+        "executionId": "d09c3a66-8e07-41be-825e-b3a68fb08e6f",
+        "chatSessionId": "sess_4acda725-f9d0-45b7-ad41-697490136594",
+        "timestamp": 1796343852705
+      },
+      {
+        "executionId": "d09c3a66-8e07-41be-825e-b3a68fb08e6f",
+        "chatSessionId": "sess_4acda725-f9d0-45b7-ad41-697490136594",
+        "timestamp": 1796345295256
+      }
+    ],
+    "1.4 Add the repository workflow scaffolding": [
+      {
+        "executionId": "d09c3a66-8e07-41be-825e-b3a68fb08e6f",
+        "chatSessionId": "sess_4acda725-f9d0-45b7-ad41-697490136594",
+        "timestamp": 1796343853582
+      },
+      {
+        "executionId": "d09c3a66-8e07-41be-825e-b3a68fb08e6f",
+        "chatSessionId": "sess_4acda725-f9d0-45b7-ad41-697490136594",
+        "timestamp": 1796345295920
+      }
+    ],
+    "1.3 Build the typed request/response IPC helper": [
+      {
+        "executionId": "d09c3a66-8e07-41be-825e-b3a68fb08e6f",
+        "chatSessionId": "sess_4acda725-f9d0-45b7-ad41-697490136594",
+        "timestamp": 1796345298813
       }
     ]
   }
