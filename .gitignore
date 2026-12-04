@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+
+# Build output
+.vite/
+out/
+dist/
+build/Release/
+*.tsbuildinfo
+vite.config.*.timestamp-*
+
+# Test and coverage output
+coverage/
+*.lcov
+.nyc_output/
+
+# Logs and diagnostics
+logs/
+*.log
+npm-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Caches
+.npm/
+.eslintcache
+.cache/
+.oxlintcache
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local clip library artifacts. The real library lives outside this repository
+# (for example E:\OBS Recordings) and the app writes its portable metadata into
+# a .clipmanager directory next to the media; neither belongs in version control.
+.clipmanager/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Scratch library roots used while developing and testing.
+/local/
+/tmp-library/
+
+# Stray media dropped at the repository root. Committed test fixtures under
+# tests/fixtures are deliberately NOT ignored.
+/*.mkv
+/*.mp4
+/*.jxr
+
+# OS junk, including the AppleDouble stubs the scanner is built to ignore
+.DS_Store
+._*
+.Spotlight-V100
+.fseventsd
+.Trashes
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
