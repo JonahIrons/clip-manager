@@ -45,13 +45,13 @@ Stated once here rather than repeated in all eighteen tasks:
     - Make an unregistered channel name a compile-time error rather than a runtime failure
     - _Design: Components and Interfaces → IPC surface_
 
-  - [x] 1.4 Add the repository workflow scaffolding
+  - [ ] 1.4 Add the repository workflow scaffolding
     - Pull request template with the three required sections: summary, how-to-demo, test checklist
     - `ci.yml` running typecheck, lint, unit test, and property test jobs on `windows-latest` and `macos-latest` for every pull request targeting `main` and every push to `main`, configured so each property test runs at least 100 iterations and so a failure identifies the job, the runner, and the failing case
     - Protected-`main` configuration: direct pushes rejected, pull request required, every CI job on both runners required to pass before merge
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.7, 16.15_
 
-  - [ ] 1.5 Wire the version panel end to end
+  - [x] 1.5 Wire the version panel end to end
     - Register an `app.versions` handler in main and render its result in the React app through the typed bridge, proving the whole spine with no orphaned code
     - _Design: Components and Interfaces → IPC surface_
 
